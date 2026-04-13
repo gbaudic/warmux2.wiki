@@ -9,32 +9,24 @@ Each player (2 minimum on the same PC or network game with 0.8 version) controls
 
 Although some strategy is required to win, WarMUX is pre-eminently a "convivial mass murder" game where, turn by turn, each member of each team attempts to inflict the most damage to his opponents.
 
-
+![WarMUX logo](images/warmux_128x128.png)
 
 At the beginning of the game each player has a team made up of characters (default is 6) which look like a Free Software mascot. (For instance: 6 Tux and 6 Nupik in a 2 players game). Characters are scattered randomly on a 2 dimensional map much like a platform game such as in the old (but good ;-) Mario or Sonic.
 
 Each turn you play, your goal is to damage the opposing team(s), using the weapon of your choice and the ground cleverly (falling hurts, characters do not know how to swim, going out of the map kills, ...). A turn is made up of one player getting to control a character from his team for a limited amount of time (default is 60 seconds). Each character can move and use one weapon per turn. After a turn ends, the next player gets to take a turn, and so on.
 
-You win the game when your team is the only one with at least one character alive.
-
+You win the game when your team is the only one with at least one character alive
 
 # Start a game
 
-
-
 Main Menu :
 
+![Main menu screenshot](images/s_main_menu.png)
 	
 Click on "Play" to access the game menu:
 
-
-
-
 WarMUX is a multi-player game, so there must be 2, 3, or 4 players on the same computer. You can set how many players will play by increasing or decreasing the number of teams (Using right/left click or the mouse wheel).
 	
-
-
-
 
 
 	
@@ -51,7 +43,7 @@ Click on the "Game" tab to access the game option menu:
 	
 WarMUX is played turn by turn, and all players use the same keyboard and mouse on their turn. By default, a turn is 60 seconds, you can change this value by right/left clicking on the number or with the mouse-wheel.
 	
-
+![Turn duration](images/s_duration_turn.png)
 
 In the same way, you can change the duration of the game before the death mode begins. When the death mode is activated, every character get damaged (you can choose how much with the "Damage per turn during death mode" option), and the level of the water grows every turn. By default, the death mode begins after 10 minutes and every character loses 5 hit points per turn.
 
@@ -61,6 +53,7 @@ In the same page, you can also choose the initial amount of energy of each chara
 But since the WarMUX devs are very friendly, they have also created some "Game modes", which include predefined settings that allow you to vary the pleasures easily. :D
 The Classic mode is good if you want to play a long and strategic game. The unlimited is practical if you want to play a short game and try all the weapons, and the blitz, if you want to improve your reflex!
 
+![Buttons](images/s_y_n.png)
 
 When you have chosen your configuration, press enter or click on the green V to start the game!
 

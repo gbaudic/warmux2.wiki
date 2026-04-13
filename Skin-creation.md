@@ -48,6 +48,7 @@ For instance, Workrave simplified body with only one arm would be:
       <anchor dx="2" dy="0"/>
     </sprite>
  
+![Example of the simplified body](images/workrave_member.png)
 
   * Member weapon: one must connect to each body a limb of type weapon, indicating which limb holds the weapon
 

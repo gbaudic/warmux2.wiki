@@ -1,13 +1,10 @@
 # Playing online - basics
 
-
 ## Basic rules
 
 There are two very basic things you have to know if you want to play WarMUX online:
-
   *  What version of the game are you running - it's written in main game menu (at the bottom).
   *  What is the latest version of the game - to check it, go to WarMUX downloads page.
-
 
 Remember, you can only join servers that are running same game version as you do. Always use the latest WarMUX version.
 
@@ -25,17 +22,17 @@ You can play online by:
 ## Choosing Network Game option from the main menu
 
 Picture 1: Network Game option in the Main menu.
+![Main menu with Network game option selected](images/s_main_menu_695d0.png)
 
 	
 First, find someone with whom to play ;) If you don't have a friend with whom to play, a good way to find opponents is to join the [WarMUX IRC channel](irc://irc.freenode.net/#warmux) with your IRC client on the irc.freenode.net server.
 Once you have found a friend to play together, run the game and select "Network Game" from the main game menu (Picture 1).
 Alternatively, you could just try your luck by running the game and selecting "Network Game" without arranging an opponent first. Someone might be running a server without announcing it on the IRC.
 
-
 ## Server list window
 
-
 Picture 2 : Server list window.
+![Server list window](images/s_server_list.png)
 	
 Now you will see the server list window (Picture 2). Look at the marks on this picture, they show the most important parts of the screen there:
 
@@ -49,6 +46,7 @@ Now you will see the server list window (Picture 2). Look at the marks on this p
 
 
 Picture 3 : New online game window - client mode.
+![New online game window - client mode](images/s_client_mode.png)
 
 This window looks pretty much the same as the offline play menu. As marked on the Picture 3 you'll see:
 
@@ -74,9 +72,8 @@ To start a server simple way, that is, using built-in game interface select "Net
 
 ### "Host a game" tab
 
-
-
 Picture 4 : "Host a game" tab.
+![Host a game tab](images/s_host_a_game.png)
 
 	
 On "Host a game" tab (Picture 4) you'll see the following elements:
@@ -94,7 +91,6 @@ On "Host a game" tab (Picture 4) you'll see the following elements:
 If you clicked on the green button you see new online game window - master mode. It's contents are described below, but as it looks pretty much the same as the new online game window - client mode (Picture 3) Only the differing parts are described:
 
 Picture 5 : New online game window - master mode.
-
 	
 
    1. Current map - shows map currently selected for the game. Contrary to seeing this window in the client mode (Picture 3), in admin mode you can select the map that'll be used in the game. To do it, use left and right arrows placed on edges.
