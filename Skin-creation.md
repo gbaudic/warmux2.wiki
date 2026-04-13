@@ -1,10 +1,10 @@
-# Introduction
+**Note**: part of the page is still in French.
 
+# Introduction
 
 Since version 0.7.9, WarMUX breaks up skins into several layers allowing a greater flexibility regarding their interactions with the game, and also an easier way to improve and add different animations.
 
 Each skin is now broken up according to the limbs that the body is made of, the clothes it can wear, and the motions it can do. Those 3 characteristics are described in a XML file specific to each character, which is described below. You'll find those XML files as well as images in folder /usr/share/game/warmux/body for Linux (may be without game/ depending on your distribution), or in folder C:\Program Files\Warmux\data for Windows. All examples are taken from Workrave skin.
-
 
 # Limbs definitions and characters skeleton build.
 
