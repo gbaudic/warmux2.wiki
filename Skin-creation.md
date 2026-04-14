@@ -1,5 +1,3 @@
-**Note**: part of the page is still in French.
-
 # Introduction
 
 Since version 0.7.9, WarMUX breaks up skins into several layers allowing a greater flexibility regarding their interactions with the game, and also an easier way to improve and add different animations.
@@ -72,17 +70,15 @@ XML description for a limb:
  
 
   *  name field: defines cloth name. WarMUX may display a particular cloth if it's available in the XML file (for instance, "helmet" cloth is displayed when anti-gravity weapon is being used (see §6 to discover the list of clothes).
-  *  member field: (waiting for French page to be updated)
+  *  member field: 
+  *  Body member: Each piece of clothing must contain a “body” member, as it serves as the base for displaying the skin.
+  *  Weapon member: If the described garment can be used when the skin is wielding a weapon, a “weapon” member must be included in the garment. The weapon is always displayed in the foreground, so its layer number doesn’t matter (at least for now ;)
 
-  *  Membre body : chaque vêtement doit contenir un membre de type "body" car il sert de base à l'affichage du skin.
-  *  Membre weapon : si le vêtement décrit peut être utilisé lorsque le skin utilise une arme, il faut inclure un membre "weapon" dans le vêtement. L'arme est toujours affichée au premier plan et donc son numéro de layer n'a pas d'importance (pour l'instant en tout cas ;)
+# Movement definitions.
 
-# Définitions des mouvements.
+Defining members based on a skeleton allows you to easily animate the character by simply specifying the movement performed by each member for each frame of the animation. WarMUX then handles propagating the movement of one member to all members attached to it. (For example, rotating the “body” member will rotate the skin’s torso as well as its arms, legs, and head)
 
-La définition des membres selon un squelette permet d'animer simplement le personnage en indiquant seulement le mouvement effectué par chaque membre pour chaque image du mouvement. WarMUX s'occupe ensuite de répercuter le mouvement d'un membre à tous les membre qui lui sont rattachés. (par exemple la rotation du membre "body" fera tourner le corps du skin ainsi que ses bras, ses jambes et sa tête)
-
-Description XML d'un mouvement:
-
+XML description of a movement:
     <movement name="jump" speed="100">
       <collision_rect left="5" right="5" top="10" bottom="2" />
       <frame number="0">
@@ -94,28 +90,20 @@ Description XML d'un mouvement:
       </frame>
     </movement>
 
+  *  name field: defines the name of the movement. Depending on the circumstances, WarMUX applies a specific movement to the player if it is available in the XML file (for example, the “jump” movement when the player jumps. See §6 for the list of supported movements)
+  *  speed field: defines the duration in milliseconds of each frame of the animation
+  *  collision_rect field: when calculating object movements in WarMUX, each object is treated as a rectangle. When the rectangles representing two objects touch, a collision is considered to have occurred. To ensure the collision detection rectangle matches the skin as closely as possible, the collision_rect field defines the edges to delete from the initial rectangle bound to the character (30x45 px rectangle).
+  *  Frame number field: frame number
+  *  Member field: type specifies the type of member to be moved. angle specifies the rotation angle relative to its initial position (not relative to the previous frame). The angle is in degrees, and members rotate clockwise.
+  *  dx and dy specify displacements in pixels. Certain special options can be used to have the movement calculated by WarMUX (the calculated movements are added to the angles and displacements defined for the frame):
+      * follow_speed allows the limb to follow the trajectory:
+      * follow_crosshair allows the limb to follow the weapon’s crosshair. (no change if the weapon does not use a crosshair)
+      * follow_direction rotates the limb 180° when the character is facing left. This parameter is primarily used with the “ninja-rope” movement to prevent the skin from ending up upside down when moved to the left.
 
-  *  Champs name : déifni le nom du mouvement. Selon les circonstances WarMUX applique un certain mouvement au joueur s'il est disponible dans le fichier XML(par exemple le mouvement "jump" lorsque le joueur saute. Voir §6 pour la liste des mouvements gérés)
-  *  Champs speed : défini la durée en millisecondes de chaque image de l'animation
-  *  Champs collision_rect : au niveau du calcul des déplacements des objets dans WarMUX, chaque objet est considéré comme étant un rectangle. Lorsque les rectangles représentant deux objets se touchent, on considère qu'il y a une collision. Afin que le rectangle de test de collision correspondent le mieux possible au skin le champ collision_rect défini les bords à supprimer du rectangle initial associé au personnage (rectangle de 30x45 pixels).
+# Defining limbs from animated sprites.
 
-  *  Champs frame number : numéro de frame
-  *  Champs member : type indique le type de membre à déplacer. angle indique l'angle de rotation par rapport à sa position initial (et non pas par rapport à la frame précédente). L'angle est en degrés et les membres tournent dans le sens des aiguilles d'une montre.
+A limb can be created from an animated image using the standard WarMUX sprite definition syntax:
 
-  *  dx et dy indiquent des déplacements en pixels. Certaines options spéciales peuvent être utilisées pour que le mouvement soie calculé par WarMUX (les mouvements calculés sont ajoutés à l'angles et déplacement définis pour la frame) :
-      *  follow_speed permet au membre de suivre la trajectoire : 
-
-
-      *  follow_crosshair permet au membre de suivre le viseur de l'arme. (aucune modification si l'arme n'utilise pas le viseur)
-      *  follow_direction fait tourner le membre de 180° quand le personnage est tourné vers la gauche. Ce paramètre sert essentiellement avec le mouvement "ninja-rope" pour pas que le skin se retrouve la tête en bas lorsqu'on le déplace vers la gauche.
-
-
-# Définition de membres à partir de sprites animés.
-
-
-Un membre peut être constitué à partir d'une image animée en utilisant la syntaxe normale pour la définition des sprites de WarMUX:
-
- 
     <sprite name="yoyo" type="yoyo">
       <image file="yoyo.png">
          <grid pos="0,0" size="32,42" array="36,1" />
@@ -125,65 +113,61 @@ Un membre peut être constitué à partir d'une image animée en utilisant la sy
     </sprite>
 
 
-  *  Champs grid:
-  *  Champs pos: inutilisé
-  *  Champs size: taille d'une image constituant l'animation
-  *  Champs array: disposition des images de l'animation dans le fichier file (ici yoyo.png est constitué de 36 images de 32x42 pixels disposées sur 1 ligne de 36 images).
-  *  Champs animation: l'option speed du champs animation donne la durée de chaque frame de l'animation en millisecondes.
+  * Grid fields:
+  * Pos fields: unused
+  *  Size fields: size of an image making up the animation
+  * Array fields: layout of the animation images in the file (here, yoyo.png consists of 36 images of 32x42 pixels arranged in a single row of 36 images).
+  *  Animation fields: the speed option of the animation field gives the duration of each animation frame in milliseconds.
+
+The attachment points for the limbs in the animation can be defined for all frames using the frame="*" option, or frame by frame by specifying the corresponding frame number in the frame field (not tested on a frame-by-frame basis).
+
+# List of supported clothes and movements
 
 
-
-Les points d'attaches des membres sur l'animation peuvent être définis pour l'ensemble des frames en utilisant l'option frame="*" , ou bien frame par frame en indiquant le numéro de la frame correspondante dans le champ frame (non testé en frame par frame).
-
-
-# Liste des vêtements et mouvements gérés
-
-
-| Action 	| Vêtement sélectionné 	| Mouvement sélectionné |
+| Action 	| Selected clothing 	| Selected movement |
 |-----------|----|----|
-| Par défaut 	| normal 	| walk|
-| Mort du personnage 	| dead 	| x|
-| Saut du personnage 	| x 	| jump|
-| Explosion touchant le personnage 	| x 	| fly|
-| Noyade du personnage 	| x 	| drowned|
-| Atterrissage du personnage (même après un saut) 	| x 	| soft-land|
-| Atterrissage avec dégats 	| x 	| hard-land|
-| Activation de l'arme parachute 	| x 	| parachute|
-| Activation de l'arme ninja-rope 	| x 	| ninja-rope|
-| Activation de l'arme anti-gravité 	| x 	| helmet|
-| Activation du jetpack 	| jetpack 	| x|
-| Utilisation de carburant du jetpack 	| x 	| jetpack-fire (vêtement jetpack déja sélectionné)|
-| Utilisation du jetpack sans utiliser de carburant 	| x 	| jetpack-nofire (vêtement jetpack déja sélectionné)|
-| Sélection du marteau piqueur 	| weapon-airhamer 	| x|
-| Sélection de la dynamite 	| weapon-dynamite 	| x|
-| Sélection de l'arme SuperTux 	| weapon-tux 	| x|
-| Sélection de l'arme Gnu 	| weapon-gnulauncher 	| x|
-| Sélection du bazooka 	| weapon-bazooka 	| x|
-| Sélection du bazooka automatique 	| weapon-automatic_bazooke 	| x|
-| Sélection de la Riot bomb 	| weapon-riot_bomb 	| x|
-| Sélection de la balle rebondissante 	| weapon-bounce_ball 	| x|
-| Sélection de la grenade 	| weapon-grenade 	| x|
-| Sélection de la grenade sainte 	| weapon-holly_grenade (holly avec 2 'l') 	| x|
-| Sélection de la grenade à fragmentation 	| weapon-cluster_bomb 	| x|
-| Sélection du pistolet 	| weapon-gun 	| x|
-| Sélection du M-16 	| weapon-uzi 	| x|
-| Sélection de la batte de baseball 	| weapon-baseball 	| x|
-| Sélection de l'arme téletransportation 	| weapon-teleportation 	| x|
-| Sélection du jetpack 	| weapon-jetpack 	| x|
-| Sélection de l'arme suicide 	| weapon-suicide 	| x|
-| Sélection de l'attaque aérienne 	| weapon-air_attack 	| x|
-| Sélection de l'arme mine 	| weapon-minelauncher 	| x|
-| Sélection de l'arme "passer son tour" 	| weapon-skipturn 	| x|
-| Sélection de l'arme anti-gravité 	| weapon-lowgrav 	| x|
-| Sélection de la corde ninja 	| weapon-ninjarope 	| x|
-| Sélection de l'arme parachute 	| weapon-parachute 	| x|
-| Animation quand le personnage ne joue pas 	| animation* (où * est un nombre) 	| animation* (où * est un nombre)|
+| Default 	| normal 	| walk|
+| Character death 	| dead 	| x|
+| Character jump 	| x 	| jump|
+| Explosion hitting the character 	| x 	| fly|
+| Character drowning 	| x 	| drowned|
+| Character landing (even after a jump) 	| x 	| soft-land|
+| Hard landing 	| x 	| hard-land|
+| Activate parachute weapon 	| x 	| parachute|
+| Activate ninja rope weapon 	| x 	| ninja-rope|
+| Anti-gravity weapon activated 	| x 	| helmet|
+| Jetpack activated 	| jetpack 	| x|
+| Use jetpack fuel 	| x 	| jetpack-fire (jetpack item already selected)|
+| Use jetpack without consuming fuel 	| x 	| jetpack-nofire (jetpack item already selected)|
+| Select jackhammer  	| weapon-airhamer 	| x|
+| Select dynamite  	| weapon-dynamite 	| x|
+| Select SuperTux weapon  	| weapon-tux 	| x|
+| Select Gnu weapon 	| weapon-gnulauncher 	| x|
+| Select bazooka 	| weapon-bazooka 	| x|
+| Select automatic bazooka 	| weapon-automatic_bazooke 	| x|
+| Select Riot Bomb 	| weapon-riot_bomb 	| x|
+| Select Bounce Ball  	| weapon-bounce_ball 	| x|
+| Select Grenade 	| weapon-grenade 	| x|
+| Select Holy Grenade 	| weapon-holly_grenade (holly with 2 'l') 	| x|
+| Select Cluster Bomb	| weapon-cluster_bomb 	| x|
+| Select Pistol  	| weapon-gun 	| x|
+| Select M-16 	| weapon-uzi 	| x|
+| Select baseball bat  	| weapon-baseball 	| x|
+| Select teleportation weapon 	| weapon-teleportation 	| x|
+| Select jetpack 	| weapon-jetpack 	| x|
+| Select suicide weapon 	| weapon-suicide 	| x|
+| Select air strike  	| weapon-air_attack 	| x|
+| Select mine launcher 	| weapon-minelauncher 	| x|
+| Select “skip turn” weapon 	| weapon-skipturn 	| x|
+| Anti-gravity weapon selection	| weapon-lowgrav 	| x|
+| Ninja rope selection 	| weapon-ninjarope 	| x|
+| Parachute weapon selection  	| weapon-parachute 	| x|
+| Animation when the character is not playing 	| animation* (where * is a number) 	| animation* (where * is a number)|
 
-# À développer
+# To develop
 
-
-  *  Toutes les skins utilisent les mêmes yeux (2 fichiers : fond et pupille)
-  *  Ou placer les fichiers ?
-  *  Quels sont les fichiers ?
-  *  Combien de lignes environ le fichier de configuration
-  *  Le dossier team : son fichier de config, son drapeau
+  *  All skins use the same eyes (2 files: background and pupil)
+  *  Where to place the files?
+  *  What are the files?
+  *  How many lines (approx.) for the configuration file
+  *  The team folder: its configuration file, its flag
