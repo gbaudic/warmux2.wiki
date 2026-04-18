@@ -15,13 +15,15 @@ If you are using Windows, please see [Compile WarMUX on Windows page](https://we
 
 These dependencies are common to all C++ projects :
 
-  *  GNU make
-  *  GNU g++ (3.0 ?)
+  * GNU make
+  * GNU g++
+  * cmake
+  * gettext
 
 ### WarMUX dependencies
 
   *  libxml2
-  *  SDL 1.2 (debian: libsdl1.2-dev
+  *  SDL 1.2 (debian: libsdl1.2-dev)
   *  SDL Image 1.2 (debian: libsdl-image1.2-dev)
       *  depends on libjpeg
       *  depends on libpng
@@ -30,43 +32,54 @@ These dependencies are common to all C++ projects :
       *  depends on libvorbis and libvorbisfile
   *  SDL TTF 2.0 (debian: libsdl-ttf2.0-dev)
       *  depends on libfreetype
-  *  SDL_gfx 2.0.22 (debian: libsdl-gfx1.2-dev)
+  *  SDL_gfx 2.0.22 or higher (debian: libsdl-gfx1.2-dev)
   *  SDL_net 1.2.6 (debian: libsdl-net1.2-dev)
   *  Fribidi (optional, debian: libfribidi-dev)
 
-
-
 ### Git version dependencies
 
-If you use the get the source code using Git, you will also need :
+If you use the get the source code using Git, you will also need:
 
-  *  autoconf (2.53 ?)
-  *  automake 1.5+
-  *  aclocal 1.5+
+  *  autoconf
+  *  autoconf-archive
+  *  automake
+  *  aclocal
   *  autoheader
 
 ## Compilation
 
 ### Stable version
 
-If you use the stable version of source code :
+If you use the stable version of source code:
 
   *  Extract archive
-  *  Type following commands :
+  *  Type following commands to use the autotools-based toolchain:
 
     ./configure
     make
     sudo make install # or su -c "make install"
 
+  *  Alternatively, to use the CMake-based toolchain:
+
+    cmake .
+    make
+    sudo make install
+
 ### Git version
 
 If you use Git version, we will assume you want to modify or study WarMUX source code.
 
-Type the following command in the WarMUX directory:
+Type the following command in the WarMUX directory (trunk):
 
     ./autogen.sh
     ./configure --enable-debug
     make
+
+With the CMake toolchain:
+
+    cmake .
+    make VERBOSE=1
+    sudo make install
      
 Then instead of installing the game, you can set the data path:
 
@@ -76,28 +89,30 @@ Then instead of installing the game, you can set the data path:
 You can also add these commands in your ".bashrc" file.
 Finally, you can run the game directly or from gdb
 
-    src/warmux
+    trunk/src/warmux
 
-    gdb src/warmux
+    gdb trunk/src/warmux
 
 
 ## Configuration
 
+Some interesting `./configure` options
 
-Some interesting ./configure options
-
-  *  ./configure --help: Display configure help
-  *  ./configure --enable-debug: Enable all debug things (assertions, compile including symbols and file name, etc.), useful to debug Wormux
-  *  ./configure --prefix=/usr: Install WarMUX in /usr instead of /usr/local
-      *  copy binary in /usr/bin
-      *  copy data in /usr/share/games/warmux
-      *  copy locales in /usr/share/locale
-  *  ./configure --with-datadir-name=warmux: Use old config (don't use games sub-directory)
-      *  copy binary in /usr/local/bin
-      *  copy data in /usr/local/share/warmux
-      *  copy locales in /usr/local/share/locale
-  *  ./configure --bindir /usr/local/games: Copy warmux binary in /usr/local/games instead of $PREFIX/bin
-  *  ./configure --with-font-path=./data/font/DejaVuSan.ttf: Set path to the ttf font used by WarMUX, maybe if stored in a subdirectory.
+  *  `./configure --help`: Display configure help
+  *  `./configure --enable-debug`: Enable all debug things (assertions, compile including symbols and file name, etc.), useful to debug Warmux
+  *  `./configure --enable-logging`: Enable logging
+  *  `./configure --enable-servers`: Enable compilation of the server part
+  *  `./configure --enable-fribidi`: Enable Fribidi
+  *  `./configure --prefix=/usr`: Install WarMUX in `/usr` instead of `/usr/local`
+      *  copy binary in `/usr/bin`
+      *  copy data in `/usr/share/games/warmux`
+      *  copy locales in `/usr/share/locale`
+  *  `./configure --with-datadir-name=warmux`: Use old config (don't use games sub-directory)
+      *  copy binary in `/usr/local/bin`
+      *  copy data in `/usr/local/share/warmux`
+      *  copy locales in `/usr/local/share/locale`
+  *  `./configure --bindir /usr/local/games`: Copy warmux binary in `/usr/local/games` instead of `$PREFIX/bin`
+  *  `./configure --with-font-path=./data/font/DejaVuSans.ttf`: Set path to the ttf font used by WarMUX, maybe if stored in a subdirectory.
 
 ## Troubles
 
@@ -129,3 +144,5 @@ If you modify WarMUX and add cpp files in source code, you will need to :
 
   *  Add a line in src/Makefile.am (see existing line for syntax)
   *  Run ./autogen.sh, ./configure once again. If you don't use Gitversion, you will not have "./autogen.sh" file : in this case, you must use the Git version to regenerate your "configure" file.
+
+CMake uses globbing instead so there should be nothing to change.
