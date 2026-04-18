@@ -13,5 +13,6 @@ Here you will find some excerpts of the initial documentation of the game, fetch
   * Legacy
       * [Git/subversion](https://github.com/gbaudic/warmux2/wiki/Git-(was:-Subversion))
       * [Install WarMUX](https://github.com/gbaudic/warmux2/wiki/Install-WarMUX-(obsolete))
+  * Up-to-date as of 2026
       * [Compile WarMUX](Compile-WarMUX)
 
