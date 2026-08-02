@@ -4,7 +4,7 @@ It is reported to build on the following architectures: alpha, amd64, arm, hppa,
 
 To compile it, first download source code. You have two choices:
 
-   * Stable release on download page
+   * Stable release on the Releases page
    * Development version using Git
 
 If you are using Windows, please see [Compile WarMUX on Windows page](https://web.archive.org/web/20120513124211/http://www.wormux.org/phpboost/wiki/compilation-using-mingw-native-and-cross-compilation).
@@ -13,7 +13,7 @@ If you are using Windows, please see [Compile WarMUX on Windows page](https://we
 
 ### Generic dependencies
 
-These dependencies are common to all C++ projects :
+These dependencies are common to all C++ projects:
 
   * GNU make
   * GNU g++
@@ -23,17 +23,17 @@ These dependencies are common to all C++ projects :
 ### WarMUX dependencies
 
   *  libxml2
-  *  SDL 1.2 (debian: libsdl1.2-dev)
-  *  SDL Image 1.2 (debian: libsdl-image1.2-dev)
+  *  SDL2 (debian: libsdl2-dev)
+  *  SDL2 Image (debian: libsdl2-image-dev)
       *  depends on libjpeg
       *  depends on libpng
-  *  SDL Mixer 1.2 (debian: libsdl-mixer1.2-dev)
+  *  SDL2 Mixer (debian: libsdl2-mixer-dev)
       *  depends on libogg
       *  depends on libvorbis and libvorbisfile
-  *  SDL TTF 2.0 (debian: libsdl-ttf2.0-dev)
+  *  SDL2 TTF (debian: libsdl2-ttf-dev)
       *  depends on libfreetype
-  *  SDL_gfx 2.0.22 or higher (debian: libsdl-gfx1.2-dev)
-  *  SDL_net 1.2.6 (debian: libsdl-net1.2-dev)
+  *  SDL_gfx (debian: libsdl2-gfx-dev)
+  *  SDL2_net (debian: libsdl2-net-dev)
   *  Fribidi (optional, debian: libfribidi-dev)
 
 ### Git version dependencies
