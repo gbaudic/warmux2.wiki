@@ -15,4 +15,5 @@ Here you will find some excerpts of the initial documentation of the game, fetch
       * [Install WarMUX](https://github.com/gbaudic/warmux2/wiki/Install-WarMUX-(obsolete))
   * Up-to-date as of 2026
       * [Compile WarMUX](Compile-WarMUX)
+      * [Compile WarMUX on Windows](Compile-WarMUX-on-Windows)
 
