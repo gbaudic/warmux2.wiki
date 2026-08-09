@@ -33,7 +33,7 @@ These dependencies are common to all C++ projects:
       *  depends on libvorbis and libvorbisfile
   *  SDL2 TTF (debian: libsdl2-ttf-dev)
       *  depends on libfreetype
-  *  SDL_gfx (debian: libsdl2-gfx-dev)
+  *  SDL2_gfx (debian: libsdl2-gfx-dev)
   *  SDL2_net (debian: libsdl2-net-dev)
   *  curl (debian: libcurl4-openssl-dev)
   *  Fribidi (optional, debian: libfribidi-dev)
