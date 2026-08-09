@@ -19,10 +19,11 @@ These dependencies are common to all C++ projects:
   * GNU g++
   * cmake
   * gettext
+  * gdb
 
 ### WarMUX dependencies
 
-  *  libxml2
+  *  libxml2 (debian: libxml2-dev)
   *  SDL2 (debian: libsdl2-dev)
   *  SDL2 Image (debian: libsdl2-image-dev)
       *  depends on libjpeg
@@ -34,11 +35,12 @@ These dependencies are common to all C++ projects:
       *  depends on libfreetype
   *  SDL_gfx (debian: libsdl2-gfx-dev)
   *  SDL2_net (debian: libsdl2-net-dev)
+  *  curl (debian: libcurl4-openssl-dev)
   *  Fribidi (optional, debian: libfribidi-dev)
 
 ### Git version dependencies
 
-If you use the get the source code using Git, you will also need:
+If you get the source code using Git, you will also need:
 
   *  autoconf
   *  autoconf-archive
@@ -53,16 +55,18 @@ If you use the get the source code using Git, you will also need:
 If you use the stable version of source code:
 
   *  Extract archive
-  *  Type following commands to use the autotools-based toolchain:
+  *  From the trunk subdirectory, type following commands to use the autotools-based toolchain:
 
     ./configure
-    make
+    make -j4
     sudo make install # or su -c "make install"
 
   *  Alternatively, to use the CMake-based toolchain:
 
-    cmake .
-    make
+    mkdir ../build
+    cd ../build
+    cmake ../trunk
+    make -j4
     sudo make install
 
 ### Git version
@@ -77,7 +81,7 @@ Type the following command in the WarMUX directory (trunk):
 
 With the CMake toolchain:
 
-    cmake .
+    cmake .  # You can also do a (recommended) out-of-source build, see above
     make VERBOSE=1
     sudo make install
      
@@ -93,6 +97,10 @@ Finally, you can run the game directly or from gdb
 
     gdb trunk/src/warmux
 
+If instead you used the CMake toolchain, no variable export is needed, the previous two commands can be replaced respectively by:
+
+    make run
+    make debug
 
 ## Configuration
 
