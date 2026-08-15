@@ -7,7 +7,9 @@ To compile it, first download source code. You have two choices:
    * Stable release on the Releases page
    * Development version using Git
 
-If you are using Windows, please see either the deprecated [Compile WarMUX on Windows page](https://web.archive.org/web/20120513124211/http://www.wormux.org/phpboost/wiki/compilation-using-mingw-native-and-cross-compilation) or the current but in progress [Compile WarMUX on Windows](Compile-WarMUX-on-Windows).
+If you are using Windows, please see either the deprecated [Compile WarMUX on Windows page](https://web.archive.org/web/20120513124211/http://www.wormux.org/phpboost/wiki/compilation-using-mingw-native-and-cross-compilation) or the current but in progress [Compile WarMUX on Windows](Compile-WarMUX-on-Windows) covering both MSYS2 and MSVC.
+
+Note that the CI environment on GitHub uses both Linux and MSYS2 toolchains, you can therefore use the pipeline definitions for reference and/or inspiration for your own setup. 
 
 ## Dependencies
 
