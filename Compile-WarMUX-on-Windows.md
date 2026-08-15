@@ -2,9 +2,7 @@
 
 Current versions of Visual Studio can now use the CMake toolchain out-of-the-box.
 
-## Prerequisites
-
-### Build tools
+## Build tools
 
   * Visual Studio (any edition - development is currently made with the 2026 Community edition), with C++ development workload and CMake installed
   * vcpkg (see https://learn.microsoft.com/en-us/vcpkg/get_started/get-started-vs)
@@ -21,4 +19,30 @@ The required libraries are the same as on Linux.
 
 # MSYS2
 
-Not tried yet -- the instructions should be very close to the ones for a real Linux system. 
+The build has been confirmed to work on the UCRT64 environment with CMake. The other ones are not tested.
+
+## Prerequisites
+
+Same as on Linux, the corresponding package names are:
+
+Build tools
+  * `mingw-w64-ucrt-x86_64-git` 
+  * `mingw-w64-ucrt-x86_64-ninja` 
+  * `mingw-w64-ucrt-x86_64-gettext-tools` 
+  * `mingw-w64-ucrt-x86_64-toolchain` 
+  * `mingw-w64-ucrt-x86_64-cmake` 
+  * `mingw-w64-ucrt-x86_64-make` 
+
+Actual dependencies
+  * `mingw-w64-ucrt-x86_64-libxml2` 
+  * `mingw-w64-ucrt-x86_64-SDL2_mixer` 
+  * `mingw-w64-ucrt-x86_64-SDL2_image` 
+  * `mingw-w64-ucrt-x86_64-SDL2` 
+  * `mingw-w64-ucrt-x86_64-SDL2_net` 
+  * `mingw-w64-ucrt-x86_64-SDL2_gfx` 
+  * `mingw-w64-ucrt-x86_64-SDL2_ttf` 
+  * `mingw-w64-ucrt-x86_64-fribidi` 
+  * `mingw-w64-ucrt-x86_64-curl-winssl`
+
+See [the official documentation](https://www.msys2.org/docs/package-management/) for install instructions if necessary.
+The build commands are then exactly the same as on Linux. 
