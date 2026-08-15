@@ -8,7 +8,7 @@ There are two very basic things you have to know if you want to play WarMUX onli
 
 Remember, you can only join servers that are running same game version as you do. Always use the latest WarMUX version.
 
-_If you are connecting to internet through a proxy, (at university for instance,) you will not be able to play WarMUX on the internet._
+_If you are connecting to internet through a proxy, (at university for instance,) you will not be able to play WarMUX on the internet. (But are you at the university to play video games?)_
 
 ## Two ways to play online
 
@@ -37,8 +37,8 @@ Picture 2 : Server list window.
 Now you will see the server list window (Picture 2). Look at the marks on this picture, they show the most important parts of the screen there:
 
   1.  Servers list - You can see all the public servers here (the headless as well as your friend's one if he chooses it to be visible).
-  2.  Password field - If the server you want to join is protected with password, here you should type it before trying to connect (Remember! Password protected servers are marked with a padlock icon placed on the left from it's ip address).
-  3.  Manual connection - If your friend decides not to make the server visible for everyone, here you will type it's details before connecting.
+  2.  Password field - If the server you want to join is protected with password, here you should type it before trying to connect (Remember! Password protected servers are marked with a padlock icon placed on the left from their IP address).
+  3.  Manual connection - If your friend decides not to make the server visible for everyone, here you will type its details before connecting.
   4.  "Host a game" tab - Click here to start a server (described in the next chapter).
   5.  Click on the green button to connect or on the red one to go back to Main menu.
 
@@ -55,10 +55,9 @@ This window looks pretty much the same as the offline play menu. As marked on th
   3.  Chat - here you can talk with other players.
   4.  Client options - currently only one option is available:
   "Play several times". If it's turned on, after the first game ends you will return to this window, connected to the same server. Of course, if the server you played on is still running.
-  5.  Before you can start a game you must tell the server that you're ready. To do it press the green button, to exit this window - the red one. Don't worry, even if ready, you can chat before the game start.
+  5.  Before you can start a game you must tell the server that you're ready. To do it press the green button, to exit this window - the red one. Don't worry, even if ready, you can chat before the game starts.
 
 # How do I start a server?
-
 
 ## Before starting a server
 
@@ -88,7 +87,7 @@ On "Host a game" tab (Picture 4) you'll see the following elements:
 
 ### New online game window - master mode
 
-If you clicked on the green button you see new online game window - master mode. It's contents are described below, but as it looks pretty much the same as the new online game window - client mode (Picture 3) Only the differing parts are described:
+If you clicked on the green button you see new online game window - master mode. Its contents are described below, but as it looks pretty much the same as the new online game window - client mode (Picture 3) Only the differing parts are described:
 
 Picture 5 : New online game window - master mode.
 	
@@ -100,7 +99,7 @@ Picture 5 : New online game window - master mode.
 
 ## Starting a headless server
 
-Install warmux-servers package (when using Ubuntu/Debian) or add `--enable-servers` parameter to configure script when building warmux.
+Install warmux-servers package (when using Ubuntu/Debian) or add `--enable-servers` parameter to configure script (or `-DENABLE_SERVERS=ON` with CMake for code released after 2026) when building warmux.
 
 Copy `game_server.conf` below (edit when needed) to current directory. Create warmux_log directory and start game server with `warmux-server -f game_server.conf`.
 
@@ -108,7 +107,7 @@ Make sure that the port you are using is accessible from internet when running p
 
 Code TEXT :
 
-     ## Port number the server is listening to
+    ## Port number the server is listening to
     ## Default : 3826
     port=3826
      
@@ -147,3 +146,5 @@ Code TEXT :
     max_nb_games=20
      
     game_name=PublicTest
+
+(Note: this servers module would be a good candidate for building a dedicated Docker image)
