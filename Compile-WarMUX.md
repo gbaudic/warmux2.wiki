@@ -4,7 +4,7 @@ It is reported to build on the following architectures: alpha, amd64, arm, hppa,
 
 To compile it, first download source code. You have two choices:
 
-   * Stable release on the Releases page
+   * Stable release on the Releases page (which may no longer compile by now on modern systems... you may have to backport some of the fixes from the master branch)
    * Development version using Git
 
 If you are using Windows, please see either the deprecated [Compile WarMUX on Windows page](https://web.archive.org/web/20120513124211/http://www.wormux.org/phpboost/wiki/compilation-using-mingw-native-and-cross-compilation) or the current but in progress [Compile WarMUX on Windows](Compile-WarMUX-on-Windows) covering both MSYS2 and MSVC.
