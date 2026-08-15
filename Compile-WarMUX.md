@@ -40,7 +40,7 @@ These dependencies are common to all C++ projects:
 
 ### Git version dependencies
 
-If you get the source code using Git, you will also need:
+If you get the source code using Git and wish to use the autotools toolchain, you will also need:
 
   *  autoconf
   *  autoconf-archive
@@ -121,6 +121,13 @@ Some interesting `./configure` options
       *  copy locales in `/usr/local/share/locale`
   *  `./configure --bindir /usr/local/games`: Copy warmux binary in `/usr/local/games` instead of `$PREFIX/bin`
   *  `./configure --with-font-path=./data/font/DejaVuSans.ttf`: Set path to the ttf font used by WarMUX, maybe if stored in a subdirectory.
+
+For cmake, the equivalents are (no 1-to-1 mapping):
+
+  * enable-debug: configure `CMAKE_BUILD_TYPE` to be Debug or RelWithDebInfo
+  * enable-logging: goes together with debug
+  * enable servers: pass option `-DENABLE_SERVERS=ON` (already ON by default) to the cmake command
+  * enable fribidi: pass option `-DENABLE_FRIBIDI=ON` (already ON by default) to the cmake command
 
 ## Troubles
 
